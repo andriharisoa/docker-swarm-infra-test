@@ -1,0 +1,61 @@
+version: "3.8"
+services:
+  manager:
+    image: docker:dind
+    container_name: manager
+    hostname: manager
+    privileged: true
+    volumes:
+      - manager-data:/var/lib/docker
+      - ./apps:/apps   #  Montage du dossier des apps (sur l’hôte) dans /apps
+    networks:
+      swarmnet:
+        ipv4_address: 172.28.0.10
+    ports:
+      - "8080:8080"   # Exposer le port nginx du Swarm vers  l'hôte
+  worker1:
+    image: docker:dind
+    container_name: worker1
+    hostname: worker1
+    privileged: true
+    volumes:
+      - worker1-data:/var/lib/docker
+    networks:
+      swarmnet:
+        ipv4_address: 172.28.0.11
+
+  worker2:
+    image: docker:dind
+    container_name: worker2
+    hostname: worker2
+    privileged: true
+    volumes:
+      - worker2-data:/var/lib/docker
+    networks:
+      swarmnet:
+        ipv4_address: 172.28.0.12
+
+  worker3:
+    image: docker:dind
+    container_name: worker3
+    hostname: worker3
+    privileged: true
+    volumes:
+      - worker3-data:/var/lib/docker
+    networks:
+      swarmnet:
+        ipv4_address: 172.28.0.13
+
+networks:
+  swarmnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  manager-data:
+  worker1-data:
+  worker2-data:
+  worker3-data:
+
