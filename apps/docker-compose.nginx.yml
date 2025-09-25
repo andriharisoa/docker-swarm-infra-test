@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  nginx:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+    deploy:
+      replicas: 6
+      restart_policy:
+        condition: on-failure
+      placement:
+        max_replicas_per_node: 1
+    networks:
+      - swarmnet
+
+networks:
+  swarmnet:
+    external: true
